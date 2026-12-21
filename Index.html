@@ -1,0 +1,353 @@
+```html
+<!DOCTYPE html>
+<html lang="en" data-theme="indigo">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Mobile App (PWA) Meta Tags -->
+    <meta name="theme-color" content="#4f46e5">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Shipping Diary">
+    <title>Shipping Diary & Bill Manager</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Font: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- 32+ Google Fonts for Notes Section -->
+    <link href="https://fonts.googleapis.com/css2?family=Roboto&family=Open+Sans&family=Lato&family=Montserrat&family=Poppins&family=Raleway&family=Nunito&family=Ubuntu&family=Oswald&family=Playfair+Display&family=Merriweather&family=Lora&family=PT+Serif&family=Libre+Baskerville&family=Crimson+Text&family=Dancing+Script&family=Pacifico&family=Caveat&family=Indie+Flower&family=Shadows+Into+Light&family=Satisfy&family=Great+Vibes&family=Permanent+Marker&family=Bebas+Neue&family=Righteous&family=Fredoka&family=Quicksand&family=Comfortaa&family=Josefin+Sans&family=Fira+Code&family=Space+Mono&family=JetBrains+Mono&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+        /* Hide scrollbar for clean mobile look */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-in {
+            animation: fadeIn 0.2s ease-out forwards;
+        }
+
+        /* 6 Premium App Themes via CSS Variables */
+        :root, [data-theme="indigo"] {
+            --app-header: #4f46e5;
+            --app-header-sub: rgba(255, 255, 255, 0.16);
+            --app-accent: #4f46e5;
+            --app-accent-hover: #4338ca;
+            --app-accent-rgb: 79, 70, 229;
+            --app-bg: #f1f5f9;
+            --app-shell-bg: #e2e8f0;
+        }
+        [data-theme="midnight"] {
+            --app-header: #0f172a;
+            --app-header-sub: rgba(255, 255, 255, 0.12);
+            --app-accent: #334155;
+            --app-accent-hover: #1e293b;
+            --app-accent-rgb: 51, 65, 85;
+            --app-bg: #e2e8f0;
+            --app-shell-bg: #cbd5e1;
+        }
+        [data-theme="emerald"] {
+            --app-header: #059669;
+            --app-header-sub: rgba(255, 255, 255, 0.16);
+            --app-accent: #059669;
+            --app-accent-hover: #047857;
+            --app-accent-rgb: 5, 150, 105;
+            --app-bg: #ecfdf5;
+            --app-shell-bg: #d1fae5;
+        }
+        [data-theme="sunset"] {
+            --app-header: #d97706;
+            --app-header-sub: rgba(255, 255, 255, 0.16);
+            --app-accent: #d97706;
+            --app-accent-hover: #b45309;
+            --app-accent-rgb: 217, 119, 6;
+            --app-bg: #fffbeb;
+            --app-shell-bg: #fef3c7;
+        }
+        [data-theme="ocean"] {
+            --app-header: #0284c7;
+            --app-header-sub: rgba(255, 255, 255, 0.16);
+            --app-accent: #0284c7;
+            --app-accent-hover: #0369a1;
+            --app-accent-rgb: 2, 132, 199;
+            --app-bg: #f0f9ff;
+            --app-shell-bg: #e0f2fe;
+        }
+        [data-theme="crimson"] {
+            --app-header: #be123c;
+            --app-header-sub: rgba(255, 255, 255, 0.16);
+            --app-accent: #be123c;
+            --app-accent-hover: #9f1239;
+            --app-accent-rgb: 190, 18, 60;
+            --app-bg: #fff1f2;
+            --app-shell-bg: #ffe4e6;
+        }
+
+        .theme-shell { background-color: var(--app-shell-bg); transition: background-color 0.25s ease; }
+        .theme-bg { background-color: var(--app-bg); transition: background-color 0.25s ease; }
+        .theme-header { background-color: var(--app-header); transition: background-color 0.25s ease; }
+        .theme-header-sub {
+            background-color: var(--app-header-sub);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+        }
+        .theme-text { color: var(--app-accent); }
+
+        /* Glassmorphism Button System */
+        .glass-btn {
+            background: rgba(255, 255, 255, 0.48);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(255, 255, 255, 0.65);
+            box-shadow: 0 6px 20px rgba(15, 23, 42, 0.08), inset 0 1px 1px rgba(255, 255, 255, 0.85);
+            transition: all 0.2s ease;
+        }
+        .glass-btn:hover {
+            background: rgba(255, 255, 255, 0.72);
+            box-shadow: 0 8px 24px rgba(15, 23, 42, 0.12), inset 0 1px 1px rgba(255, 255, 255, 0.95);
+        }
+        .glass-btn:active {
+            transform: scale(0.96);
+        }
+
+        .glass-btn-accent {
+            background: rgba(var(--app-accent-rgb), 0.84);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            box-shadow: 0 8px 24px rgba(var(--app-accent-rgb), 0.32), inset 0 1px 1px rgba(255, 255, 255, 0.45);
+            color: #ffffff;
+            transition: all 0.2s ease;
+        }
+        .glass-btn-accent:hover {
+            background: rgba(var(--app-accent-rgb), 0.94);
+            box-shadow: 0 10px 28px rgba(var(--app-accent-rgb), 0.4), inset 0 1px 1px rgba(255, 255, 255, 0.55);
+        }
+        .glass-btn-accent:active {
+            transform: scale(0.96);
+        }
+
+        .glass-btn-header {
+            background: rgba(255, 255, 255, 0.18);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.32);
+            box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.35);
+            transition: all 0.2s ease;
+        }
+        .glass-btn-header:hover {
+            background: rgba(255, 255, 255, 0.28);
+        }
+        .glass-btn-header:active {
+            transform: scale(0.95);
+        }
+
+        .glass-pill-paid {
+            background: rgba(16, 185, 129, 0.16);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(16, 185, 129, 0.35);
+            color: #047857;
+            box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.6);
+        }
+        .glass-pill-unpaid {
+            background: rgba(245, 158, 11, 0.18);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(245, 158, 11, 0.38);
+            color: #b45309;
+            box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.6);
+        }
+        .glass-pill-status {
+            background: rgba(var(--app-accent-rgb), 0.12);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(var(--app-accent-rgb), 0.25);
+            color: var(--app-accent);
+            box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.55);
+        }
+    </style>
+</head>
+<body class="text-gray-800 antialiased flex justify-center min-h-screen theme-shell sm:py-6">
+
+    <!-- Mobile App Shell Container -->
+    <div class="w-full max-w-md theme-bg sm:rounded-3xl sm:shadow-2xl flex flex-col min-h-screen sm:min-h-[844px] sm:max-h-[900px] overflow-hidden relative border border-white/60">
+        
+        <!-- Sticky App Header -->
+        <header class="theme-header text-white px-5 pt-6 pb-5 rounded-b-3xl shadow-lg z-10 sticky top-0">
+            <div class="flex items-center justify-between">
+                <div>
+                    <h1 class="text-xl font-bold tracking-tight flex items-center gap-2">
+                        <i data-lucide="book-open-check" class="w-6 h-6"></i>
+                        Shipping Diary
+                    </h1>
+                    <p class="text-xs text-white/80 mt-0.5">Bill, LR & Payment Manager</p>
+                </div>
+                <button onclick="openSettingsModal()" class="glass-btn-header p-2.5 rounded-full text-white" aria-label="Diary Options">
+                    <i data-lucide="more-vertical" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <!-- Live Summary Stats -->
+            <div class="grid grid-cols-3 gap-2 mt-4">
+                <div class="theme-header-sub rounded-2xl p-2.5 text-center">
+                    <p class="text-[10px] uppercase tracking-wider text-white/80 font-semibold">Total Bills</p>
+                    <p id="statTotalBills" class="text-lg font-bold mt-0.5">0</p>
+                </div>
+                <div class="theme-header-sub rounded-2xl p-2.5 text-center">
+                    <p class="text-[10px] uppercase tracking-wider text-amber-200 font-semibold">Pending</p>
+                    <p id="statPendingAmt" class="text-sm font-bold mt-1 truncate">₹0</p>
+                </div>
+                <div class="theme-header-sub rounded-2xl p-2.5 text-center">
+                    <p class="text-[10px] uppercase tracking-wider text-emerald-200 font-semibold">Paid</p>
+                    <p id="statPaidAmt" class="text-sm font-bold mt-1 truncate">₹0</p>
+                </div>
+            </div>
+
+            <!-- Section Switcher Tabs: Shipping Bills | Notes -->
+            <div class="grid grid-cols-2 gap-1.5 theme-header-sub p-1 rounded-2xl mt-4">
+                <button id="tabBillsBtn" onclick="switchTab('bills')" class="glass-btn py-2 rounded-xl text-xs font-semibold theme-text flex items-center justify-center gap-1.5">
+                    <i data-lucide="receipt" class="w-3.5 h-3.5"></i>
+                    Shipping Bills
+                </button>
+                <button id="tabNotesBtn" onclick="switchTab('notes')" class="py-2 rounded-xl text-xs font-semibold transition text-white/85 hover:text-white flex items-center justify-center gap-1.5">
+                    <i data-lucide="notebook-pen" class="w-3.5 h-3.5"></i>
+                    Notes
+                </button>
+            </div>
+        </header>
+
+        <!-- Search & Filter Section (Bills) -->
+        <div id="billsControls" class="px-4 pt-4 pb-2 space-y-3 theme-bg">
+            <div class="relative">
+                <i data-lucide="search" class="w-4 h-4 text-gray-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                <input 
+                    type="text" 
+                    id="searchInput" 
+                    oninput="renderEntries()"
+                    placeholder="Search bill no, party, city, vehicle..." 
+                    class="w-full pl-10 pr-4 py-2.5 bg-white/85 backdrop-blur-md border border-white rounded-2xl text-sm focus:outline-none focus:ring-2 focus:ring-indigo-400 shadow-sm"
+                >
+            </div>
+
+            <!-- Glass Filter Pills -->
+            <div class="flex gap-2 overflow-x-auto no-scrollbar pb-1">
+                <button onclick="setFilter('all')" class="filter-pill glass-btn-accent px-4 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap" data-filter="all">All</button>
+                <button onclick="setFilter('unpaid')" class="filter-pill glass-btn px-4 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap text-gray-700" data-filter="unpaid">Unpaid</button>
+                <button onclick="setFilter('paid')" class="filter-pill glass-btn px-4 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap text-gray-700" data-filter="paid">Paid</button>
+                <button onclick="setFilter('transit')" class="filter-pill glass-btn px-4 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap text-gray-700" data-filter="transit">In Transit</button>
+                <button onclick="setFilter('delivered')" class="filter-pill glass-btn px-4 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap text-gray-700" data-filter="delivered">Delivered</button>
+            </div>
+        </div>
+
+        <!-- Bills List Container -->
+        <main id="billsSection" class="flex-1 overflow-y-auto px-4 pb-24 space-y-3 no-scrollbar">
+            <!-- Rendered dynamically -->
+        </main>
+
+        <!-- Notes Section -->
+        <main id="notesSection" class="hidden flex-1 overflow-y-auto px-4 pt-4 pb-24 space-y-3 no-scrollbar">
+            <div class="bg-white/85 backdrop-blur-md rounded-2xl p-4 shadow-sm border border-white space-y-2.5">
+                <input 
+                    type="text" 
+                    id="noteTitleInput" 
+                    placeholder="Note title (e.g. Driver Contact, Reminder)"
+                    class="w-full px-3 py-2 bg-white/70 border border-gray-200 rounded-xl text-sm font-medium focus:outline-none focus:ring-2 focus:ring-indigo-400"
+                >
+                <div class="flex items-center gap-2">
+                    <label for="noteFontSelect" class="text-[11px] font-semibold text-gray-500 whitespace-nowrap flex items-center gap-1">
+                        <i data-lucide="type" class="w-3.5 h-3.5"></i>
+                        Font:
+                    </label>
+                    <select 
+                        id="noteFontSelect" 
+                        onchange="previewNoteFont()"
+                        class="flex-1 px-2.5 py-1.5 bg-white/70 border border-gray-200 rounded-xl text-sm font-medium text-gray-700 focus:outline-none focus:ring-2 focus:ring-indigo-400"
+                    >
+                        <option value="Inter" style="font-family: 'Inter', sans-serif;">Inter (Default)</option>
+                        <option value="Roboto" style="font-family: 'Roboto', sans-serif;">Roboto</option>
+                        <option value="Open Sans" style="font-family: 'Open Sans', sans-serif;">Open Sans</option>
+                        <option value="Lato" style="font-family: 'Lato', sans-serif;">Lato</option>
+                        <option value="Montserrat" style="font-family: 'Montserrat', sans-serif;">Montserrat</option>
+                        <option value="Poppins" style="font-family: 'Poppins', sans-serif;">Poppins</option>
+                        <option value="Raleway" style="font-family: 'Raleway', sans-serif;">Raleway</option>
+                        <option value="Nunito" style="font-family: 'Nunito', sans-serif;">Nunito</option>
+                        <option value="Ubuntu" style="font-family: 'Ubuntu', sans-serif;">Ubuntu</option>
+                        <option value="Quicksand" style="font-family: 'Quicksand', sans-serif;">Quicksand</option>
+                        <option value="Comfortaa" style="font-family: 'Comfortaa', sans-serif;">Comfortaa</option>
+                        <option value="Josefin Sans" style="font-family: 'Josefin Sans', sans-serif;">Josefin Sans</option>
+                        <option value="Fredoka" style="font-family: 'Fredoka', sans-serif;">Fredoka</option>
+                        <option value="Oswald" style="font-family: 'Oswald', sans-serif;">Oswald</option>
+                        <option value="Bebas Neue" style="font-family: 'Bebas Neue', sans-serif;">Bebas Neue</option>
+                        <option value="Righteous" style="font-family: 'Righteous', sans-serif;">Righteous</option>
+                        <option value="Playfair Display" style="font-family: 'Playfair Display', serif;">Playfair Display</option>
+                        <option value="Merriweather" style="font-family: 'Merriweather', serif;">Merriweather</option>
+                        <option value="Lora" style="font-family: 'Lora', serif;">Lora</option>
+                        <option value="PT Serif" style="font-family: 'PT Serif', serif;">PT Serif</option>
+                        <option value="Libre Baskerville" style="font-family: 'Libre Baskerville', serif;">Libre Baskerville</option>
+                        <option value="Crimson Text" style="font-family: 'Crimson Text', serif;">Crimson Text</option>
+                        <option value="Dancing Script" style="font-family: 'Dancing Script', cursive;">Dancing Script</option>
+                        <option value="Pacifico" style="font-family: 'Pacifico', cursive;">Pacifico</option>
+                        <option value="Caveat" style="font-family: 'Caveat', cursive;">Caveat (Handwriting)</option>
+                        <option value="Indie Flower" style="font-family: 'Indie Flower', cursive;">Indie Flower</option>
+                        <option value="Shadows Into Light" style="font-family: 'Shadows Into Light', cursive;">Shadows Into Light</option>
+                        <option value="Satisfy" style="font-family: 'Satisfy', cursive;">Satisfy</option>
+                        <option value="Great Vibes" style="font-family: 'Great Vibes', cursive;">Great Vibes</option>
+                        <option value="Permanent Marker" style="font-family: 'Permanent Marker', cursive;">Permanent Marker</option>
+                        <option value="Fira Code" style="font-family: 'Fira Code', monospace;">Fira Code (Mono)</option>
+                        <option value="Space Mono" style="font-family: 'Space Mono', monospace;">Space Mono</option>
+                        <option value="JetBrains Mono" style="font-family: 'JetBrains Mono', monospace;">JetBrains Mono</option>
+                    </select>
+                </div>
+                <textarea 
+                    id="noteBodyInput" 
+                    rows="3" 
+                    placeholder="Write your diary note, party reminder, or number here..."
+                    class="w-full px-3 py-2 bg-white/70 border border-gray-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-indigo-400 resize-none"
+                ></textarea>
+                <button 
+                    onclick="saveNote()" 
+                    class="glass-btn-accent w-full font-semibold py-2.5 rounded-xl text-sm flex items-center justify-center gap-1.5"
+                >
+                    <i data-lucide="plus-circle" class="w-4 h-4"></i>
+                    Save Note
+                </button>
+            </div>
+
+            <div id="notesList" class="space-y-2.5">
+                <!-- Notes rendered dynamically -->
+            </div>
+        </main>
+
+        <!-- Floating Action Button (Glass Add New Bill) -->
+        <button 
+            id="fabAddBill"
+            onclick="openEntryModal()" 
+            class="glass-btn-accent absolute bottom-6 right-5 rounded-full p-4 flex items-center gap-2 z-20"
+            aria-label="Add Shipping Entry"
+        >
+            <i data-lucide="plus" class="w-6 h-6"></i>
+            <span class="font-semibold text-sm pr-1">Add Bill</span>
+        </button>
+
+        <!-- Add / Edit Bill Modal -->
+        <div id="entryModal" class="hidden fixed inset-0 bg-black/45 backdrop-blur-sm z-30 flex items-end sm:items-center justify-center animate-fade-in">
+            <div class="bg-white/95 backdrop-blur-xl w-full max-w-md rounded-t-3xl sm:rounded-3xl max-h-[90vh] flex flex-col shadow-2xl overflow-hidden border border-white/60">
+                <div class="px-5 py-4 border-b border-gray-100 flex items-center justify-between bg-white/60">
+                    <h2 id="modalTitle" class="font-bold text-gray-800 text-base">New Shipping Entry</h2>
+                    <button onclick="closeEntryModal()" class="glass-btn p-1.5 rounded-full text-gray-600">
+                        <i data-
